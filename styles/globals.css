@@ -1,36 +1,378 @@
-html,
-body {
-  background-color: #f8fafc;
-  padding: 0;
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell,
-    Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+/* Neo-Brutalist Design System */
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap');
+
+:root {
+  --bg-primary: #FFFEF0;
+  --bg-secondary: #FFE566;
+  --accent-pink: #FF6B9D;
+  --accent-blue: #4ECDC4;
+  --accent-purple: #A855F7;
+  --accent-orange: #FF8C42;
+  --text-primary: #1a1a1a;
+  --text-secondary: #333333;
+  --border-color: #1a1a1a;
+  --shadow-brutal: 4px 4px 0px #1a1a1a;
+  --shadow-brutal-lg: 8px 8px 0px #1a1a1a;
+  --border-width: 3px;
 }
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-main {
-  padding: 5rem 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-code {
-  background: #e2e8f0;
-  border-radius: 5px;
-  padding: 0.75rem;
-  font-family: Menlo, Monaco, Lucida Console, Courier New, monospace;
+html,
+body {
+  background-color: var(--bg-primary);
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+  color: var(--text-primary);
+  min-height: 100vh;
 }
 
 .container {
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 0;
+}
+
+/* Typography */
+h1, h2, h3 {
+  font-family: 'Space Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: var(--text-secondary);
+}
+
+/* Brutalist Button */
+.btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  border: var(--border-width) solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-brutal);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--border-color);
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.btn-large {
+  font-size: 1.25rem;
+  padding: 1.25rem 3rem;
+  box-shadow: var(--shadow-brutal-lg);
+}
+
+.btn-large:hover {
+  transform: translate(4px, 4px);
+  box-shadow: 4px 4px 0px var(--border-color);
+}
+
+.btn-pink {
+  background: var(--accent-pink);
+}
+
+.btn-blue {
+  background: var(--accent-blue);
+}
+
+.btn-purple {
+  background: var(--accent-purple);
+  color: white;
+}
+
+.btn-orange {
+  background: var(--accent-orange);
+}
+
+/* Topic Cards */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 700px;
+  margin: 2rem 0;
+}
+
+.topic-card {
+  padding: 2rem 1.5rem;
+  border: var(--border-width) solid var(--border-color);
+  background: white;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-brutal);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.topic-card:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--border-color);
+}
+
+.topic-card.selected {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.topic-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.topic-card .emoji {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.topic-nba { background: var(--accent-orange); }
+.topic-computers { background: var(--accent-blue); }
+.topic-popculture { background: var(--accent-pink); }
+.topic-starwars { background: var(--accent-purple); color: white; }
+
+/* Quiz Card */
+.quiz-card {
+  width: 100%;
+  max-width: 700px;
+  padding: 2.5rem;
+  border: var(--border-width) solid var(--border-color);
+  background: white;
+  box-shadow: var(--shadow-brutal-lg);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: var(--bg-primary);
+  border: 2px solid var(--border-color);
+  margin-bottom: 1.5rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-blue);
+  transition: width 0.3s ease;
+}
+
+.question-number {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.question-topic {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border: 2px solid var(--border-color);
+  margin-bottom: 1rem;
+}
+
+.question-text {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.4;
+  margin-bottom: 2rem;
+}
+
+/* Answer Options */
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.option-btn {
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.25rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.1rem;
+  border: var(--border-width) solid var(--border-color);
+  background: var(--bg-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-brutal);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.option-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--border-color);
+  background: var(--bg-secondary);
+}
+
+.option-btn.correct {
+  background: #4ade80;
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.option-btn.incorrect {
+  background: #f87171;
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.option-btn.disabled {
+  pointer-events: none;
+}
+
+/* Results */
+.results-card {
+  width: 100%;
+  max-width: 600px;
+  padding: 3rem;
+  border: var(--border-width) solid var(--border-color);
+  background: white;
+  box-shadow: var(--shadow-brutal-lg);
+  text-align: center;
+}
+
+.score-display {
+  font-family: 'Space Mono', monospace;
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 1.5rem 0;
+}
+
+.score-label {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.score-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.breakdown-item {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--border-color);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+}
+
+/* Footer */
+.footer {
+  width: 100%;
+  padding: 2rem 0;
+  margin-top: auto;
+  display: flex;
   justify-content: center;
   align-items: center;
+  border-top: var(--border-width) solid var(--border-color);
+}
+
+.footer a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.85rem;
+  transition: color 0.2s;
+}
+
+.footer a:hover {
+  color: var(--text-primary);
+}
+
+.footer img {
+  height: 1.5rem;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .quiz-card,
+  .results-card {
+    padding: 1.5rem;
+  }
+
+  .question-text {
+    font-size: 1.25rem;
+  }
+
+  .score-display {
+    font-size: 3.5rem;
+  }
+
+  .topic-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .topic-card {
+    padding: 1.5rem 1rem;
+  }
 }
